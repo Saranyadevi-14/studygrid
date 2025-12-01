@@ -1,0 +1,66 @@
+{% extends 'studydeck/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="overlay-card p-4 mt-4 mx-auto" style="max-width:1300px;">
+  <h2 class="mb-3 text-center">About StudyGrid</h2>
+  <p class="lead text-center" style="font-size:22px;">
+    StudyGrid brings together school and college students who want a single, clean place
+    to share, discover, and revise from quality notes.
+  </p>
+</div>
+
+<div class="about-section mx-auto mt-4" style="max-width:1300px;">
+  <h3 class="text-center mb-4" style="font-size: 35px;color:rgb(0, 255, 255) ;font-weight: bold;">How StudyGrid helps you</h3>
+
+  <div class="row g-4">
+    <!-- Card 1 -->
+    <div class="col-md-4">
+      <div class="about-step-card about-step-1">
+        <div class="about-step-number">1</div>
+        <h5 class="about-step-title">Collect all your notes</h5>
+        <p class="about-step-text">
+          Upload class notes, question papers, lab records, and reference PDFs so that
+          everything lives in one organised place for your batch.
+        </p>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="col-md-4">
+      <div class="about-step-card about-step-2">
+        <div class="about-step-number">2</div>
+        <h5 class="about-step-title">Discover what you need fast</h5>
+        <p class="about-step-text">
+          Use filters for subject, department, tags, and year to quickly find the exact
+          notes you need before internals, semesters, and lab viva.
+        </p>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="col-md-4">
+      <div class="about-step-card about-step-3">
+        <div class="about-step-number">3</div>
+        <h5 class="about-step-title">Learn together, stress less</h5>
+        <p class="about-step-text">
+          Share your notes with juniors, discuss doubts in comments, and track your
+          impact through profiles and leaderboards so everyone grows together.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="overlay-card p-4 mt-5 mx-auto" style="max-width:1300px;">
+  <h4 class="mb-3" style="font-size: 26px;">Why StudyGrid?</h4>
+  <ul class="mb-0" style="font-size: 22px;">
+    <li>Single portal for school and college notes, question papers, and study packs.</li>
+    <li>Clean interface that works on mobile, tablet, and laptop without confusion.</li>
+    <li>Simple upload flow so any student can contribute in a few clicks.</li>
+    <li>Healthy sharing culture where seniors support juniors and classmates help each other.</li>
+  </ul>
+</div>
+
+{% endblock %}

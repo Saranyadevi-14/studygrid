@@ -1,0 +1,6 @@
+{% if user.is_authenticated and user == note.author %}
+  <form method="post" action="{% url 'studydeck:note_delete' note.pk %}" class="d-inline">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-sm btn-outline-danger">Remove</button>
+  </form>
+{% endif %}

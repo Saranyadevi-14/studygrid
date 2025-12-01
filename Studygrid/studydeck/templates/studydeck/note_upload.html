@@ -1,0 +1,219 @@
+{% extends 'studydeck/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="upload-wrapper">
+  <div class="upload-card">
+    <h3 class="upload-title">Upload New Note</h3>
+
+    <form method="post" enctype="multipart/form-data" id="noteUploadForm" class="upload-form">
+      {% csrf_token %}
+
+      <!-- TOGGLE: SCHOOL / COLLEGE -->
+      <div class="toggle-bar">
+        <span id="schoolToggle" class="toggle-btn active" role="button">School</span>
+        <span id="collegeToggle" class="toggle-btn" role="button">College</span>
+      </div>
+      <input type="hidden" id="id_student_type" name="student_type" value="school">
+
+      <!-- TOGGLE: QP / NOTES -->
+      <div class="toggle-bar mb-3">
+        <span id="qpToggle" class="toggle-btn active" role="button">Question Paper</span>
+        <span id="notesToggle" class="toggle-btn" role="button">Notes</span>
+      </div>
+      <input type="hidden" id="id_note_type" name="note_type" value="qp">
+
+      <!-- HIDDEN FIELD STORAGE -->
+      <div id="allFields" style="display:none;">
+        {{ form.class_field }}
+        {{ form.year }}
+        {{ form.subject }}
+        {{ form.medium }}
+        {{ form.term }}
+        {{ form.exam_type }}
+        {{ form.tags }}
+        {{ form.title }}
+        {{ form.department }}
+        {{ form.semester }}
+      </div>
+
+      <!-- EMPTY TARGET BOXES -->
+      <div id="school_qp" class="dynamic-box"></div>
+      <div id="school_notes" class="dynamic-box" style="display:none;"></div>
+      <div id="college_qp" class="dynamic-box" style="display:none;"></div>
+      <div id="college_notes" class="dynamic-box" style="display:none;"></div>
+
+      <!-- COMMON FIELDS -->
+      <div class="field-row">
+        <label>Description</label>
+        {{ form.description }}
+      </div>
+
+      <div class="field-row">
+        <label>File <span class="text-danger">*</span></label>
+        {{ form.file }}
+      </div>
+
+      <div class="text-end mt-3">
+        <button type="submit" class="upload-submit-btn">Upload Note</button>
+      </div>
+    </form>
+
+    {% if form.errors %}
+      <div class="alert alert-danger mt-3">
+        <ul>
+          {% for field in form %}
+            {% for error in field.errors %}
+              <li>{{ field.label }}: {{ error }}</li>
+            {% endfor %}
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+
+  const school = document.getElementById("schoolToggle");
+  const college = document.getElementById("collegeToggle");
+  const qp = document.getElementById("qpToggle");
+  const notes = document.getElementById("notesToggle");
+
+  const studentType = document.getElementById("id_student_type");
+  const noteType = document.getElementById("id_note_type");
+
+  const school_qp = document.getElementById("school_qp");
+  const school_notes = document.getElementById("school_notes");
+  const college_qp = document.getElementById("college_qp");
+  const college_notes = document.getElementById("college_notes");
+
+  const F = {
+    class_field: document.getElementById("id_class_field"),
+    year: document.getElementById("id_year"),
+    subject: document.getElementById("id_subject"),
+    medium: document.getElementById("id_medium"),
+    term: document.getElementById("id_term"),
+    exam_type: document.getElementById("id_exam_type"),
+    tags: document.getElementById("id_tags"),
+    title: document.getElementById("id_title"),
+    department: document.getElementById("id_department"),
+    semester: document.getElementById("id_semester"),
+  };
+
+  function clear() {
+    school_qp.innerHTML = "";
+    school_notes.innerHTML = "";
+    college_qp.innerHTML = "";
+    college_notes.innerHTML = "";
+  }
+
+  function wrap(label, el) {
+    let box = document.createElement("div");
+    box.className = "field-row mb-3";
+    box.innerHTML = `<label>${label}</label>`;
+    box.appendChild(el);
+    return box;
+  }
+
+  function render() {
+    clear();
+
+    let isSchool = studentType.value === "school";
+    let isQP = noteType.value === "qp";
+
+    if (isSchool) {
+      if (isQP) {
+        school_qp.append(
+          wrap("Class", F.class_field),
+          wrap("Year", F.year),
+          wrap("Subject", F.subject),
+          wrap("Medium", F.medium),
+          wrap("Term", F.term),
+          wrap("Exam Type", F.exam_type),
+          wrap("Tags", F.tags),
+        );
+        school_qp.style.display = "";
+        school_notes.style.display = "none";
+        college_qp.style.display = "none";
+        college_notes.style.display = "none";
+
+      } else {
+        school_notes.append(
+          wrap("Class", F.class_field),
+          wrap("Subject", F.subject),
+          wrap("Tags", F.tags),
+        );
+        school_notes.style.display = "";
+        school_qp.style.display = "none";
+        college_qp.style.display = "none";
+        college_notes.style.display = "none";
+      }
+
+    } else { // COLLEGE
+      if (isQP) {
+        college_qp.append(
+          wrap("Title", F.title),
+          wrap("Department", F.department),
+          wrap("Subject", F.subject),
+          wrap("Semester", F.semester),
+          wrap("Year", F.year),
+          wrap("Tags", F.tags),
+        );
+        college_qp.style.display = "";
+        school_qp.style.display = "none";
+        school_notes.style.display = "none";
+        college_notes.style.display = "none";
+
+      } else {
+        college_notes.append(
+          wrap("Title", F.title),
+          wrap("Department", F.department),
+          wrap("Subject", F.subject),
+          wrap("Semester", F.semester),
+          wrap("Tags", F.tags),
+        );
+        college_notes.style.display = "";
+        school_qp.style.display = "none";
+        school_notes.style.display = "none";
+        college_qp.style.display = "none";
+      }
+    }
+  }
+
+  // TOGGLE ACTIONS
+  school.onclick = () => {
+    studentType.value = "school";
+    school.classList.add("active");
+    college.classList.remove("active");
+    render();
+  };
+
+  college.onclick = () => {
+    studentType.value = "college";
+    college.classList.add("active");
+    school.classList.remove("active");
+    render();
+  };
+
+  qp.onclick = () => {
+    noteType.value = "qp";
+    qp.classList.add("active");
+    notes.classList.remove("active");
+    render();
+  };
+
+  notes.onclick = () => {
+    noteType.value = "notes";
+    notes.classList.add("active");
+    qp.classList.remove("active");
+    render();
+  };
+
+  render();
+});
+</script>
+
+{% endblock %}

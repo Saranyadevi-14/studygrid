@@ -1,0 +1,48 @@
+{% extends 'studydeck/base.html' %}
+
+{% block content %}
+<div class="row">
+  <div class="col-md-3 sidebar rounded mb-3 mb-md-0">
+    <h5>Filters</h5>
+    <form method="get">
+  <input class="form-control mb-2" type="text" name="subject" placeholder="Subject" value="{{ request.GET.subject }}">
+  <input class="form-control mb-2" type="text" name="department" placeholder="Department" value="{{ request.GET.department }}">
+  <input class="form-control mb-2" type="text" name="tags" placeholder="Tags" value="{{ request.GET.tags }}">
+  <input class="form-control mb-2" type="text" name="year" placeholder="Year" value="{{ request.GET.year }}">
+  <button type="submit" class="btn btn-primary btn-block">Apply</button>
+</form>
+
+  </div>
+  <!-- In note_list.html and profile.html card -->
+<h5 class="card-title">{{ note.title }}</h5>
+<p class="mb-1">
+  <span class="badge brand-badge">{{ note.subject }}</span>
+  <small class="text-muted">{{ note.department }}</small>
+  <small class="text-muted ms-1">
+    ({{ note.get_student_type_display }}{% if note.semester %}, {{ note.semester }}{% endif %}{% if note.year %}, {{ note.year }}{% endif %})
+  </small>
+</p>
+
+  <div class="col-md-9">
+    <h2>All Notes</h2>
+    <div class="row">
+      {% for note in notes %}
+        <div class="col-md-6 col-lg-4 mb-4">
+          <div class="card note-card h-100">
+            <div class="card-body">
+              <h5 class="card-title">{{ note.title }}</h5>
+              <p class="mb-1"><span class="badge brand-badge">{{ note.subject }}</span> <small class="text-muted">{{ note.department }}</small></p>
+              <p class="card-text text-truncate">{{ note.description|truncatewords:20 }}</p>
+            </div>
+            <div class="card-footer text-end">
+              <a href="{% url 'studydeck:note_detail' note.pk %}" class="btn btn-sm btn-primary">View</a>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <div class="col-12"><p>No notes found.</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'studydeck/base.html' %}
+
+{% block content %}
+<div class="mt-3 mb-5">
+  <div class="row align-items-center">
+    <div class="col-auto">
+      {% if user.profile_pic %}
+        <img src="{{ user.profile_pic.url }}" class="rounded-circle profile-pic" style="width:70px;height:70px;">
+      {% else %}
+        <span class="rounded-circle profile-pic bg-light d-inline-block text-center" style="width:70px; height:70px; line-height:70px;">👤</span>
+      {% endif %}
+    </div>
+    <div class="col">
+      <h3>{{ user.username }}</h3>
+      <p>Email: {{ user.email }}</p>
+      <p>Uploads: <b>{{ user.total_uploads }}</b> Views: <b>{{ user.total_views }}</b></p>
+    </div>
+  </div>
+</div>
+<!-- In note_list.html and profile.html card -->
+<h5 class="card-title">{{ note.title }}</h5>
+<p class="mb-1">
+  <span class="badge brand-badge">{{ note.subject }}</span>
+  <small class="text-muted">{{ note.department }}</small>
+  <small class="text-muted ms-1">
+    ({{ note.get_student_type_display }}{% if note.semester %}, {{ note.semester }}{% endif %}{% if note.year %}, {{ note.year }}{% endif %})
+  </small>
+</p>
+
+<h4>Your Notes</h4>
+<div class="row">
+  {% for note in notes %}
+    <div class="col-md-6 col-lg-4 mb-3">
+      <div class="card note-card">
+        <div class="card-body">
+          <h5 class="card-title">{{ note.title }}</h5>
+          <p class="mb-1"><span class="badge brand-badge">{{ note.subject }}</span> <small class="text-muted">{{ note.department }}</small></p>
+          <a href="{% url 'studydeck:note_detail' note.pk %}" class="btn btn-sm btn-primary">View</a>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <div class="col-12"><p>You haven't uploaded notes yet.</p></div>
+  {% endfor %}
+</div>
+{% endblock %}

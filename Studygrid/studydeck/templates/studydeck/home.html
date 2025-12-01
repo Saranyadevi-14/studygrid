@@ -1,0 +1,91 @@
+{% extends 'studydeck/base.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Hero Section -->
+<div class="my-4 p-4 rounded shadow-sm" style="background:#087b8597;">
+  <div class="row align-items-center">
+    <div class="col-md-8">
+      <h1 class="fw-bold" style="color: white;">Welcome to StudyGrid!</h1>
+      <p class="lead mb-3" style="color: rgba(231, 165, 85, 0.959); font-size: 22px; font-weight: 500;">
+        A college student notes-sharing portal. Upload, explore, and download notes for all your subjects.
+      </p>
+      <a href="{% url 'studydeck:upload' %}" class="btn btn-primary shadow-sm me-2">
+        Upload Notes
+      </a>
+      <a href="{% url 'studydeck:note_list' %}" class="btn btn-primary shadow-sm me-2">
+        Browse Notes
+      </a>
+    </div>
+
+    <div class="col-md-4 text-center d-none d-md-block">
+      <img src="{% static 'images/hero.webp' %}"
+           alt="Notes Illustration"
+           class="img-fluid"
+           style="max-height:200px; border-radius: 20px;">
+    </div>
+  </div>
+</div>
+
+<!-- Features Section -->
+<div class="overlay-card p-4 mt-4">
+  <div class="row">
+    <div class="col-md-4 mb-3 mb-md-0">
+      <h5>Save Time</h5>
+      <p class="mb-0">Find clean, organized notes from seniors and classmates instead of searching random PDFs.</p>
+    </div>
+    <div class="col-md-4 mb-3 mb-md-0">
+      <h5>Help Others</h5>
+      <p class="mb-0">Upload your notes and help juniors crack internals, semester exams, and lab viva.</p>
+    </div>
+    <div class="col-md-4">
+      <h5>Grow Together</h5>
+      <p class="mb-0">Leaderboard and profile stats keep you motivated to share knowledge consistently.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Latest Notes Section -->
+<h3 class="mt-5 mb-4 fw-semibold">Latest Notes</h3>
+
+<div class="row">
+  {% for note in notes %}
+    <div class="col-md-4 mb-4">
+      <div class="card h-100 shadow-sm rounded-3">
+        <div class="card-body">
+          <h5 class="card-title fw-bold mb-2">{{ note.title }}</h5>
+
+          <p class="mb-1">
+            <span class="badge text-light" style="background:#008D9B;">
+              {{ note.subject }}
+            </span>
+            <small class="text-muted ms-1">{{ note.department }}</small>
+          </p>
+
+          <p class="card-text text-muted" style="max-height:45px; overflow:hidden;">
+            {{ note.description|truncatewords:15 }}
+          </p>
+        </div>
+
+        <div class="card-footer bg-white text-end border-0">
+          <a href="{% url 'studydeck:note_detail' note.pk %}" class="btn btn-sm btn-primary">
+            View
+          </a>
+
+          <span class="ms-2 text-secondary">
+            <i class="bi bi-eye"></i> {{ note.view_count }}
+          </span>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <div class="col-12">
+      <p class="text-muted">
+        No notes uploaded yet. Be the first to
+        <a href="{% url 'studydeck:upload' %}">add one!</a>
+      </p>
+    </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

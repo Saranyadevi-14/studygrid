@@ -1,0 +1,99 @@
+{% extends 'studydeck/base.html' %}
+
+{% block content %}
+<div class="mt-4 leaderboard-wrapper">
+  <h2 class="text-center mb-1">Top Contributors</h2>
+  <p class="text-center text-muted mb-4">
+    Students who consistently share quality notes and question papers.
+  </p>
+
+  <!-- Top 3 cards -->
+  <div class="row g-4 justify-content-center mb-5">
+    {% for user in college_leaderboard|slice:":3" %}
+    <div class="col-md-4">
+      <div class="lb-card">
+        <div class="lb-medal-icon">
+          {% if forloop.counter == 1 %} 🥇
+          {% elif forloop.counter == 2 %} 🥈
+          {% else %} 🥉
+          {% endif %}
+        </div>
+        <h5 class="mt-3 mb-1 text-center">{{ user.username }}</h5>
+        <p class="text-center text-muted mb-3">
+          {% if user.notes.first.student_type == 'school' %}School{% else %}College{% endif %}
+        </p>
+
+        <div class="d-flex justify-content-between mt-auto">
+          <div>
+            <div class="lb-label">Uploads</div>
+            <div class="lb-value">{{ user.total_uploads }}</div>
+          </div>
+          <div class="text-end">
+            <div class="lb-label">Views</div>
+            <div class="lb-value">{{ user.total_views }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <!-- School leaderboard table -->
+  <h4 class="mb-3">School Contributors</h4>
+  <div class="table-responsive mb-5">
+    <table class="table lb-table">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Uploads</th>
+          <th>Views</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for user in school_leaderboard %}
+        <tr class="{% cycle 'lb-row-a' 'lb-row-b' %}">
+          <td>{{ forloop.counter }}</td>
+          <td>{{ user.username }}</td>
+          <td>School Notes / QP</td>
+          <td>{{ user.total_uploads }}</td>
+          <td>{{ user.total_views }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="text-center text-muted">No school uploads yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- College leaderboard table -->
+  <h4 class="mb-3">College Contributors</h4>
+  <div class="table-responsive">
+    <table class="table lb-table">
+      <thead>
+        <tr>
+          <th>Rank</th>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Uploads</th>
+          <th>Views</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for user in college_leaderboard %}
+        <tr class="{% cycle 'lb-row-a' 'lb-row-b' %}">
+          <td>{{ forloop.counter }}</td>
+          <td>{{ user.username }}</td>
+          <td>College Notes / QP</td>
+          <td>{{ user.total_uploads }}</td>
+          <td>{{ user.total_views }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5" class="text-center text-muted">No college uploads yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

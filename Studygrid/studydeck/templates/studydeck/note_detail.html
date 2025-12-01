@@ -1,0 +1,41 @@
+{% extends 'studydeck/base.html' %}
+
+{% block content %}
+<div class="card note-card mt-4">
+  <div class="card-body">
+    <h2>{{ note.title }}</h2>
+    <p class="mb-1">
+      <span class="badge brand-badge">{{ note.subject }}</span>
+      <small class="text-muted">{{ note.department }}</small>
+      <span class="ms-2 text-info">Views: {{ note.view_count }}</span>
+    </p>
+
+    <!-- Show student type -->
+    <p class="mb-1">
+      <small class="text-muted">
+        For: {{ note.get_student_type_display }}
+        {% if note.semester %} | Semester: {{ note.semester }}{% endif %}
+        {% if note.year %} | Year: {{ note.year }}{% endif %}
+      </small>
+    </p>
+
+    <p class="mt-2">{{ note.description }}</p>
+    <hr>
+    <a href="{{ note.file.url }}" class="btn btn-success" download>Download Notes</a>
+
+    {% if user.is_authenticated %}
+      <form method="post" class="mt-3">{% csrf_token %}
+        <textarea class="form-control mb-2" name="comment" rows="2" required placeholder="Add a comment..."></textarea>
+        <button type="submit" class="btn btn-primary">Comment</button>
+      </form>
+    {% endif %}
+
+    <h5 class="mt-4">Comments</h5>
+    {% for comment in note.comments.all %}
+      <div class="mb-2"><strong>{{ comment.author.username }}</strong>: {{ comment.text|linebreaks }}</div>
+    {% empty %}
+      <p>No comments yet.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
